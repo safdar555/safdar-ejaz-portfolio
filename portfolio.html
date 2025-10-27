@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safdar Ejaz - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---------- Global Styles ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --bg-color: #0f172a;
+      --text-color: #fff;
+      --primary-color: #38bdf8;
+      --card-bg: #1e293b;
+    }
+
+    body.light-mode {
+      --bg-color: #f1f5f9;
+      --text-color: #0f172a;
+      --card-bg: #e2e8f0;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    h1, h2 {
+      color: var(--primary-color);
+    }
+
+    section {
+      padding: 100px 10%;
+      min-height: 100vh;
+    }
+
+    /* ---------- Navbar ---------- */
+    /* Navbar Base Styles */
+.navbar {
+  width: 100%;
+  background: var(--card-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Logo */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.logo span {
+  color: #4facfe;
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  transition: all 0.3s ease;
+}
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.3s;
+}
+.nav-links a:hover {
+  color: #4facfe;
+  transform: scale(1.1);
+}
+
+/* Hamburger Menu (Hidden on Desktop) */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--card-bg);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links.open {
+    max-height: 400px;
+    opacity: 1;
+  }
+}
+
+/* Add padding so content doesn’t hide under navbar */
+body {
+  padding-top: 80px;
+}
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding-top: 120px;
+    }
+
+    .hero-text {
+      flex: 1;
+      animation: slideInLeft 1.5s ease forwards;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    .hero img {
+      flex: 1;
+      width: 350px;
+      border-radius: 50%;
+      animation: floatImg 3s ease-in-out infinite;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes floatImg {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* ---------- Sections ---------- */
+    .qualification, .projects, .reviews, .contact {
+      text-align: center;
+    }
+
+    .qualification p {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    body.light-mode .qualification p {
+      color: #475569;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .skill {
+      margin-bottom: 25px;
+    }
+
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .progress {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    body.light-mode .progress {
+      background: #cbd5e1;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary-color);
+      width: 0;
+      transition: width 2s ease;
+    }
+
+    /* ---------- Projects ---------- */
+    .project-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .project {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .project.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 1s ease;
+    }
+
+    .project:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(56,189,248,0.5);
+    }
+
+    .project img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* ---------- Reviews ---------- */
+    .review-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .review {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    .review.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .review h3 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .contact button {
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: #0ea5e9;
+    }
+
+    /* ---------- Social Icons ---------- */
+    .social-icons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #0ea5e9;
+      transform: scale(1.2);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .hero img { width: 250px; margin-bottom: 30px; }
+      .hero-text h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+ <!-- ✅ Responsive Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">Safdar<span>Ejaz</span></div>
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#Home">Home</a></li>
+      <li><a href="#qualification">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="toggle-btn" id="modeToggle">🌙</button>
+  </nav>
+</header>
+
+
+  <!-- Hero Section -->
+    
+  <section id="home" class="hero">
+    <div class="hero-text">
+       <h1>Hi, I'm <span style="color:#38bdf8;">Safdar Ejaz</span></h1>
+      <p>I'm a passionate Full Stack Web App Developer and AI Engineer.  
+      I design and build responsive, interactive, and modern websites using HTML, CSS, JavaScript, Vue.js, and Node.js.  
+      I also explore the exciting world of Artificial Intelligence and automation.</p>
+    </div>
+    <img src="portfolio_image-removebg-preview.png" alt="Safdar Ejaz">
+  </section>
+
+  <!-- Qualification Section -->
+  <section id="qualification" class="qualification">
+    <h2>Qualification & Professional Overview</h2>
+    <p>
+      🎓 Bachelor of Science in Computer Science (BSCS) from Hazara University. <br><br>
+      💻 Full Stack Web App Developer with hands-on experience in front-end and back-end development. <br><br>
+      🧠 AI Engineer working with intelligent automation and machine learning tools. <br><br>
+      🌐 Experienced in WordPress Development, Shopify Stores, and Custom Web Design. <br><br>
+      🚀 Focused on delivering clean, responsive, and SEO-friendly web solutions.
+    </p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="qualification">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill"><div class="skill-name"><span>HTML</span><span>95%</span></div><div class="progress"><div class="progress-bar" data-progress="95%"></div></div></div>
+      <div class="skill"><div class="skill-name"><span>CSS</span><span>90%</span></div><div class="progress"><div class="progress-bar" data-progress="90%"></div></div></div>
+      <div class="skill"><div class="skill-name"><span>JavaScript</span><span>85%</span></div><div class="progress"><div class="progress-bar" data-progress="85%"></div></div></div>
+      <div class="skill"><div class="skill-name"><span>Vue.js</span><span>80%</span></div><div class="progress"><div class="progress-bar" data-progress="80%"></div></div></div>
+      <div class="skill"><div class="skill-name"><span>Node.js</span><span>75%</span></div><div class="progress"><div class="progress-bar" data-progress="75%"></div></div></div>
+      <div class="skill"><div class="skill-name"><span>AI & Automation</span><span>70%</span></div><div class="progress"><div class="progress-bar" data-progress="70%"></div></div></div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <h2>My Projects</h2>
+    <div class="project-container">
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>Portfolio Website</h3><p>Personal portfolio built using HTML, CSS, and JavaScript.</p></div>
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>E-commerce Frontend</h3><p>Shopify-inspired store interface using Vue.js and Bootstrap.</p></div>
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>AI Chatbot</h3><p>Custom chatbot powered by AI to automate responses.</p></div>
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>Restaurant Landing Page</h3><p>Responsive website design with animations and menus.</p></div>
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>WordPress Custom Theme</h3><p>Developed custom responsive theme for client portfolio.</p></div>
+      <div class="project"><img src="https://via.placeholder.com/300x200" alt=""><h3>Node.js API</h3><p>Created RESTful API with user authentication and MongoDB.</p></div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="reviews">
+    <h2>Client Reviews</h2>
+    <div class="review-container">
+      <div class="review"><h3>John Smith (USA)</h3><p>"Safdar delivered an exceptional website — modern, fast, and pixel-perfect!"</p></div>
+      <div class="review"><h3>Emma Brown (UK)</h3><p>"Our eCommerce frontend turned out stunning! Great attention to detail."</p></div>
+      <div class="review"><h3>Ali Khan (Pakistan)</h3><p>"His AI chatbot improved our customer response system dramatically."</p></div>
+      <div class="review"><h3>Michael Lee (Canada)</h3><p>"Safdar’s communication and coding quality are top-notch. Highly recommended!"</p></div>
+      <div class="review"><h3>Sarah Johnson (Australia)</h3><p>"The WordPress theme he made is beautiful and super fast!"</p></div>
+      <div class="review"><h3>David Kim (Singapore)</h3><p>"He built a perfect Node.js backend API. Great developer!"</p></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Have a project or idea? Let’s connect!</p>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="social-icons">
+      <a href="www.linkedin.com/in/safdar-ejaz-36382a1ab
+
+" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="github.com/safdar555/" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+<footer style="
+  background: var(--card-bg);
+  text-align: center;
+  padding: 20px 0;
+  font-size: 1rem;
+  color: var(--text-color);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.5s, color 0.5s;
+">
+  © 2025 <strong>Safdar Ejaz</strong> — All Rights Reserved.
+</footer>
+
+  <!-- ✅ Scroll to Top Button -->
+  <button id="scrollTopBtn" title="Go to top">↑</button>
+
+  <style>
+    /* Scroll to Top Button Styles */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 50%;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      display: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+      z-index: 999;
+    }
+
+    #scrollTopBtn:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+
+  <script>
+    // ✅ Scroll to Top Button Functionality
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    };
+
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+
+
+  <script>
+    // Skill Bar Animation
+    const progressBars = document.querySelectorAll('.progress-bar');
+    function showProgress() {
+      const triggerBottom = window.innerHeight * 0.9;
+      progressBars.forEach(bar => {
+        const barTop = bar.getBoundingClientRect().top;
+        if (barTop < triggerBottom) bar.style.width = bar.getAttribute('data-progress');
+      });
+    }
+    window.addEventListener('scroll', showProgress);
+
+    // Scroll Animations
+    const elements = document.querySelectorAll('.project, .review');
+    function showElements() {
+      const trigger = window.innerHeight * 0.9;
+      elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', showElements);
+
+    // Dark/Light Mode Toggle
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      modeToggle.textContent = document.body.classList.contains('light-mode') ? '🌞' : '🌙';
+    });
+  </script>
+
+  <script>
+  // ✅ Mobile Menu Toggle
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  // ✅ Close menu when clicking a link (for mobile)
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+    });
+  });
+</script>
+
+  
+</body>
+</html>
